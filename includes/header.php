@@ -1,0 +1,15 @@
+<?php
+$pageTitle = $pageTitle ?? APP_NAME;
+$user = current_user();
+require_once __DIR__ . '/ui_icons.php';
+?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title><?= e($pageTitle) ?> | <?= APP_NAME ?></title><link rel="stylesheet" href="<?= BASE_URL ?>/assets/css/style.css?v=20260703-backup-plan1"></head>
+<body><a class="skip-link" href="#mainContent">Skip to content</a><div class="app"><aside class="sidebar" id="sidebar" aria-label="Main navigation">
+<div class="brand"><img class="brand-logo" src="<?= BASE_URL ?>/assets/img/weeraketiya-logo.jfif" alt="Weeraketiya Divisional Hospital logo"><div><b>Weeraketiya Divisional Hospital</b><small>Nursing Duty Management</small></div></div>
+<?php require __DIR__ . '/sidebar.php'; ?>
+</aside><main class="main" id="mainContent"><header class="topbar"><button class="icon-btn modern-icon-btn" id="menuBtn" aria-label="Open menu"><?= ui_icon('menu') ?></button><div class="page-heading"><h1><?= e($pageTitle) ?></h1><small><?= date('l, d F Y') ?></small></div>
+<div class="global-search"><span class="search-icon"><?= ui_icon('search') ?></span><input id="globalSearch" type="search" placeholder="Search nurse, ward, duty, hospital..." aria-label="Global search"><div id="searchResults" class="search-results" hidden></div></div>
+<div class="top-actions"><button class="icon-btn modern-icon-btn" id="quickBtn" title="Quick actions" aria-label="Quick actions"><?= ui_icon('plus') ?></button><button class="icon-btn modern-icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle dark mode"><?= ui_icon('theme') ?></button><?php if(can('notifications.view')): ?><a class="user-chip notification-chip" href="<?= BASE_URL ?>/notifications.php" aria-label="Notifications"><?= ui_icon('bell') ?> <span id="notificationCount">0</span></a><?php endif; ?><div class="user-chip"><b><?= e($user['full_name'] ?? '') ?></b><small><?= e($user['role_name'] ?? '') ?></small></div><a class="logout-btn top-logout" href="<?= BASE_URL ?>/logout.php" data-confirm="Are you sure you want to logout?"><?= ui_icon('logout') ?><span>Sign out</span></a></div></header>
+<div id="quickPanel" class="quick-panel" hidden><b>Quick Actions</b><div class="actions"><?php if(can('roster.manage')): ?><a class="btn small" href="<?= BASE_URL ?>/roster.php">Assign Duty</a><?php endif; ?><?php if(can('attendance.manage')): ?><a class="btn small secondary" href="<?= BASE_URL ?>/attendance.php">Attendance</a><?php endif; ?><?php if(can('reports.view')): ?><a class="btn small secondary" href="<?= BASE_URL ?>/reports.php">Reports</a><?php endif; ?><?php if(can('backup.manage')): ?><a class="btn small secondary" href="<?= BASE_URL ?>/backup.php">Backup</a><?php endif; ?></div><small class="muted">Shortcuts: Alt+D Dashboard, Alt+R Reports, Alt+S Search</small></div>
+<section class="content"><?php if ($f=$_SESSION['flash'] ?? null): unset($_SESSION['flash']); ?><div class="alert <?= e($f['type']) ?>"><?= e($f['message']) ?></div><?php endif; ?>
