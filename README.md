@@ -1,4 +1,4 @@
-# Weeraketiya Divisional Hospital - Nursing Duty Management System
+#Nursing Duty Management System
 
 ## Default logins after importing `database/schema.sql`
 
